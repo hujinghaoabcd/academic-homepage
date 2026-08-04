@@ -1,170 +1,217 @@
 ---
-layout: about
-title: about
+layout: default
+title: About
 permalink: /
-subtitle: PhD Candidate in Geographic Information Science · University of Chinese Academy of Sciences
-
-profile:
-  align: right
-  image: jinghao_hu_portrait.svg
-  image_circular: false
-  more_info: >
-    <p><strong>College of Resources and Environment</strong></p>
-    <p>University of Chinese Academy of Sciences</p>
-    <p>Beijing, China</p>
-
-selected_papers: false
-social: true
-
-announcements:
-  enabled: false
-  scrollable: true
-  limit: 5
-
-latest_posts:
-  enabled: false
-  scrollable: true
-  limit: 3
+nav: true
+nav_order: 1
 ---
 
 <style>
-  .profile img {
-    border-radius: 18px;
-    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+  :root {
+    --jh-accent: #d946ef;
+    --jh-accent-hover: #c026d3;
   }
 
-  .profile .more-info {
-    margin-top: 1rem;
-    font-size: 0.86rem;
-    line-height: 1.45;
-    color: var(--global-text-color-light);
+  .container {
+    max-width: 1080px !important;
   }
 
-  .home-lead {
-    max-width: 650px;
-    font-size: 1.08rem;
-    line-height: 1.85;
-    margin-bottom: 1.25rem;
+  .navbar .nav-item.active .nav-link,
+  .navbar .nav-link:hover,
+  .navbar .nav-link:focus {
+    color: var(--jh-accent) !important;
   }
 
-  .research-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin: 1.15rem 0 2rem;
+  .jh-home {
+    padding: 3.3rem 0 2.5rem;
   }
 
-  .research-tag {
-    padding: 0.4rem 0.72rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 999px;
-    font-size: 0.84rem;
-    line-height: 1;
-    background: var(--global-card-bg-color);
-  }
-
-  .focus-grid {
+  .jh-hero {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-    margin: 1rem 0 2rem;
+    grid-template-columns: minmax(0, 1fr) 305px;
+    gap: 3.6rem;
+    align-items: start;
   }
 
-  .focus-card {
-    padding: 1rem 1.05rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 14px;
-    background: var(--global-card-bg-color);
+  .jh-title {
+    margin: 0 0 0.65rem;
+    color: var(--global-text-color);
+    font-size: clamp(2.35rem, 4.8vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
   }
 
-  .focus-card strong {
-    display: block;
-    margin-bottom: 0.35rem;
-  }
-
-  .focus-card p {
-    margin: 0;
-    font-size: 0.91rem;
+  .jh-subtitle {
+    margin: 0 0 1.55rem;
+    color: var(--global-text-color);
+    font-size: 1.08rem;
     line-height: 1.55;
-    color: var(--global-text-color-light);
   }
 
-  .home-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-    margin-top: 1.2rem;
-  }
-
-  .home-action {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.58rem 0.9rem;
-    border-radius: 10px;
-    border: 1px solid var(--global-theme-color);
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-
-  .home-action:hover {
+  .jh-home a {
+    color: var(--jh-accent);
     text-decoration: none;
-    background: var(--global-theme-color);
-    color: var(--global-bg-color);
   }
 
-  @media (max-width: 767px) {
-    .focus-grid {
-      grid-template-columns: 1fr;
+  .jh-home a:hover,
+  .jh-home a:focus {
+    color: var(--jh-accent-hover);
+    text-decoration: none;
+  }
+
+  .jh-copy p {
+    margin: 0 0 1.25rem;
+    color: var(--global-text-color);
+    font-size: 1.04rem;
+    line-height: 1.78;
+  }
+
+  .jh-copy .jh-more {
+    margin-top: 1.4rem;
+    font-style: italic;
+  }
+
+  .jh-profile {
+    padding-top: 6.55rem;
+  }
+
+  .jh-portrait {
+    display: block;
+    width: 290px;
+    height: 290px;
+    margin: 0 auto;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    background: #fff;
+    box-shadow: 0 9px 26px rgba(15, 23, 42, 0.13);
+  }
+
+  .jh-contact {
+    margin-top: 1.25rem;
+    color: var(--global-text-color);
+    font-size: 0.96rem;
+    line-height: 1.62;
+  }
+
+  .jh-contact p {
+    margin: 0;
+  }
+
+  .jh-news {
+    margin-top: 2rem;
+  }
+
+  .jh-news h2 {
+    margin: 0 0 1rem;
+    color: var(--global-text-color);
+    font-size: 2.35rem;
+    font-weight: 400;
+    line-height: 1.15;
+    text-transform: lowercase;
+  }
+
+  .jh-news-row {
+    display: grid;
+    grid-template-columns: 165px minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 0.62rem 0;
+    color: var(--global-text-color);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .jh-news-date {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .jh-news-text {
+    min-width: 0;
+  }
+
+  @media (max-width: 820px) {
+    .jh-home {
+      padding-top: 2rem;
     }
 
-    .profile {
-      float: none !important;
-      margin: 0 auto 1.75rem;
-      max-width: 240px;
+    .jh-hero {
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .jh-profile {
+      order: -1;
+      padding-top: 0;
+    }
+
+    .jh-portrait {
+      width: 220px;
+      height: 220px;
+    }
+
+    .jh-contact {
+      max-width: 340px;
+      margin-right: auto;
+      margin-left: auto;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .jh-news-row {
+      grid-template-columns: 1fr;
+      gap: 0.12rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--global-divider-color);
     }
   }
 </style>
 
-<div class="home-lead">
-I am a PhD candidate in Geographic Information Science at the <strong>College of Resources and Environment, University of Chinese Academy of Sciences (UCAS)</strong>. My work investigates how spatial knowledge, statistical models, GeoAI, and environmental simulation can be combined to understand complex urban systems.
-</div>
+<div class="jh-home">
+  <section class="jh-hero">
+    <div class="jh-copy">
+      <h1 class="jh-title">Jinghao Hu | Geographic Information Science</h1>
+      <p class="jh-subtitle">PhD Candidate @ <a href="https://www.ucas.ac.cn/" target="_blank" rel="noopener">University of Chinese Academy of Sciences</a></p>
 
-<div class="research-tags" aria-label="Research interests">
-  <span class="research-tag">GeoAI</span>
-  <span class="research-tag">Spatial Statistics</span>
-  <span class="research-tag">Spatiotemporal Modelling</span>
-  <span class="research-tag">Graph Neural Networks</span>
-  <span class="research-tag">Traffic Emissions</span>
-  <span class="research-tag">Urban Air Quality</span>
-</div>
+      <p>My research interests lie at the intersection of <strong>GeoAI</strong>, <strong>spatial statistics</strong>, and <strong>spatiotemporal modelling</strong>. I develop data-driven and theory-informed methods to understand complex spatial processes and support decision-making for sustainable cities. My current work focuses on graph neural networks, traffic-flow prediction, traffic emissions, air pollution, and urban environmental analysis.</p>
 
-## Research focus
+      <p>I aim to build interpretable and efficient models that integrate heterogeneous spatial data—including road networks, remote sensing, traffic observations, and environmental measurements—to capture spatiotemporal dependencies at multiple scales. By combining machine learning with spatial statistics and geographic knowledge, I seek to advance GeoAI methods and apply them to real-world challenges in smart transportation and environmental management.</p>
 
-<div class="focus-grid">
-  <div class="focus-card">
-    <strong>Spatiotemporal intelligence</strong>
-    <p>Graph neural networks, traffic-flow prediction, network-wide inference, and interpretable spatiotemporal learning.</p>
-  </div>
-  <div class="focus-card">
-    <strong>Spatial statistical modelling</strong>
-    <p>Geographically weighted regression, learned spatial relationships, STARMA extensions, and spatial heterogeneity.</p>
-  </div>
-  <div class="focus-card">
-    <strong>Transport and atmospheric environment</strong>
-    <p>Link-level emission inventories, WRF–AERMOD dispersion modelling, near-road exposure, and urban air pollution.</p>
-  </div>
-  <div class="focus-card">
-    <strong>Open-source geospatial software</strong>
-    <p>Research software for network KDE, GWR, STARMA, atmospheric modelling, GIS analysis, and scientific visualization.</p>
-  </div>
-</div>
+      <p>My doctoral research integrates network-wide traffic-flow inference, link-level road-emission inventories, WRF–AERMOD atmospheric dispersion modelling, and explainable machine learning. I also develop open-source research software for geographically weighted modelling, network kernel-density estimation, STARMA analysis, and atmospheric-environment applications.</p>
 
-My current projects include **pyGWRx**, **pyKDEX**, **pySTARMAx**, **AERMODKit**, and several spatiotemporal graph-learning frameworks for traffic prediction. This site will gradually consolidate publications, software, reproducible experiments, and technical notes.
+      <p class="jh-more">Explore my <a href="{{ '/publications/' | relative_url }}">publications</a>, <a href="{{ '/projects/' | relative_url }}">projects</a>, and <a href="{{ '/repositories/' | relative_url }}">software</a> for more details.</p>
+    </div>
 
-<div class="home-actions">
-  <a class="home-action" href="{{ '/publications/' | relative_url }}">Publications</a>
-  <a class="home-action" href="{{ '/projects/' | relative_url }}">Research projects</a>
-  <a class="home-action" href="{{ '/repositories/' | relative_url }}">Open-source software</a>
-  <a class="home-action" href="mailto:hujinghao20@mails.ucas.ac.cn">Email</a>
+    <aside class="jh-profile">
+      <img class="jh-portrait" src="{{ '/assets/img/jinghao_hu_portrait.svg' | relative_url }}" alt="Portrait of Jinghao Hu">
+      <div class="jh-contact">
+        <p>College of Resources and Environment</p>
+        <p>University of Chinese Academy of Sciences</p>
+        <p>Beijing, China</p>
+        <p><a href="mailto:hujinghao20@mails.ucas.ac.cn">hujinghao20@mails.ucas.ac.cn</a></p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="jh-news" aria-labelledby="news-title">
+    <h2 id="news-title">news</h2>
+
+    <div class="jh-news-row">
+      <div class="jh-news-date">Aug 3, 2026</div>
+      <div class="jh-news-text">Launched this academic homepage to consolidate my research, publications, open-source software, and technical notes.</div>
+    </div>
+
+    <div class="jh-news-row">
+      <div class="jh-news-date">Jul 26, 2026</div>
+      <div class="jh-news-text">Our manuscript on an input-conditioned dynamic hierarchical STGCN entered peer review at <em>Applied Sciences</em>.</div>
+    </div>
+
+    <div class="jh-news-row">
+      <div class="jh-news-date">Jul 24, 2026</div>
+      <div class="jh-news-text">Submitted our work on fundamental-diagram-guided graph construction for traffic-flow prediction to <em>Electronics</em>.</div>
+    </div>
+  </section>
 </div>

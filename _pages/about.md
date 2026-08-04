@@ -3,7 +3,7 @@ layout: default
 title: About
 permalink: /
 nav: true
-nav_order: 1
+nav_order: 0
 ---
 
 <style>
@@ -14,6 +14,10 @@ nav_order: 1
 
   .container {
     max-width: 1080px !important;
+  }
+
+  .navbar .nav-item > .nav-link {
+    text-transform: capitalize;
   }
 
   .navbar .nav-item.active .nav-link,
